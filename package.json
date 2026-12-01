@@ -15,9 +15,8 @@
     "functions:build": "npm --prefix firebase/functions run build",
     "test:e2e": "node scripts/smoke-test.mjs",
     "emulators": "npm run functions:build && firebase emulators:start",
-    "pages:dev": "npm run build && wrangler pages dev dist",
-    "deploy:backend": "npm run functions:build && firebase deploy --only functions:trace,firestore,storage",
-    "deploy:web": "npm run build && wrangler pages deploy dist"
+    "pages:dev": "npm run build && wrangler pages dev dist --compatibility-date=2026-11-01",
+    "deploy:backend": "npm run functions:build && firebase deploy --only functions:trace,firestore,storage"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

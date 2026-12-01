@@ -94,7 +94,7 @@ You need a Firebase project on the Blaze plan and a Cloudflare account.
    npm run functions:build
    node scripts/bootstrap.mjs you@example.com "Your Name"
    ```
-6. **Host on Cloudflare Pages.** Create a Pages project with build command `npm run build` and output directory `dist`. Add the `EXPO_PUBLIC_*` values as build variables (with `EXPO_PUBLIC_USE_EMULATORS=false`) and `FIREBASE_PROJECT_ID` as a runtime variable. Add the Maps key as a secret; use a key restricted to the Geocoding API:
+6. **Host on Cloudflare Pages.** In the Cloudflare dashboard, create a Pages project with *Connect to Git* on your fork, production branch `main`, build command `npm run build` and output directory `dist`; every push to `main` then deploys. Node 22 comes from `.nvmrc`. Add the `EXPO_PUBLIC_*` values as build variables (with `EXPO_PUBLIC_USE_EMULATORS=false`) and `FIREBASE_PROJECT_ID` as a runtime variable. Add the Maps key as a secret; use a key restricted to the Geocoding API:
    ```bash
    npx wrangler pages secret put GOOGLE_MAPS_API_KEY --project-name <pages-project>
    ```
