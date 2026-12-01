@@ -1,0 +1,4 @@
+# Used by `npm run pages:dev`. In production, set the key as a Cloudflare secret:
+#   npx wrangler pages secret put GOOGLE_MAPS_API_KEY --project-name <your-pages-project>
+GOOGLE_MAPS_API_KEY=
+FIREBASE_PROJECT_ID=your-project

@@ -1,0 +1,51 @@
+{
+  "name": "geodha-trace",
+  "version": "0.1.0",
+  "description": "Daily waste collection records for routes, blackspots and households, built on Firebase and Cloudflare Pages.",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "main": "expo-router/entry",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "expo start --web",
+    "build": "expo export -p web",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p firebase/functions && tsc -p functions",
+    "functions:build": "npm --prefix firebase/functions run build",
+    "test:e2e": "node scripts/smoke-test.mjs",
+    "emulators": "npm run functions:build && firebase emulators:start",
+    "pages:dev": "npm run build && wrangler pages dev dist",
+    "deploy:backend": "npm run functions:build && firebase deploy --only functions:trace,firestore,storage",
+    "deploy:web": "npm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
+    "exifr": "^7.1.3",
+    "expo": "~54.0.35",
+    "expo-constants": "~18.0.14",
+    "expo-linking": "~8.0.12",
+    "expo-router": "~6.0.24",
+    "firebase": "^13.4.0",
+    "leaflet": "^1.9.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "^0.21.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "~19.1.0",
+    "jose": "^6.2.19",
+    "typescript": "~5.9.2",
+    "wrangler": "^4.169.1"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}

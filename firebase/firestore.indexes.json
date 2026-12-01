@@ -1,0 +1,29 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "trace_households",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "visitorUids", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "updatedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "trace_daily_entries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "supervisorUid", "order": "ASCENDING" },
+        { "fieldPath": "date", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "trace_blackspots",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "supervisorUid", "order": "ASCENDING" },
+        { "fieldPath": "date", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

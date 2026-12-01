@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "geodha-web"
+  },
+  "targets": {
+    "geodha-web": {
+      "storage": {
+        "trace": ["geodha-trace"]
+      }
+    }
+  }
+}

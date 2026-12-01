@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+web-build/
+.expo/
+expo-env.d.ts
+firebase/functions/lib/
+.wrangler/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+service-account*.json
+*-key.json
+
+# Logs and tooling
+*.log
+.firebase/
+.claude/
+.idea/
+.vscode/
+.DS_Store
+
+# Per-project, non-secret Cloud Functions settings
+!firebase/functions/.env.geodha-web

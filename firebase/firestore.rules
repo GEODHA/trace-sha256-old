@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Rules for Trace's own `trace` database, deployed only from this repo. Geodha's (default)
+// database keeps its own rules in the Geodha repo, so neither app's rules can affect the other.
+// Every write goes through the trace* Cloud Functions; clients only read.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function traceRole() {
+      return request.auth == null ? '' : request.auth.token.get('traceRole', '');
+    }
+    function traceCanViewAll() {
+      return traceRole() in ['super_admin', 'viewer'];
+    }
+    function traceIsSupervisor() {
+      return traceRole() in ['super_admin', 'supervisor'];
+    }
+    function traceHasRole() {
+      return traceRole() in ['super_admin', 'viewer', 'supervisor'];
+    }
+    function traceSupervisesRoute(routeId) {
+      return get(/databases/$(database)/documents/trace_routes/$(routeId)).data.supervisorUid == request.auth.uid;
+    }
+
+    match /trace_staff/{staffId} {
+      allow read: if traceCanViewAll() || (traceHasRole() && staffId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /trace_routes/{routeId} {
+      allow read: if traceCanViewAll() || (traceIsSupervisor() && resource.data.supervisorUid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /trace_vehicles/{vehicleId} {
+      allow read: if traceHasRole();
+      allow write: if false;
+    }
+
+    match /trace_config/{configId} {
+      allow read: if traceHasRole();
+      allow write: if false;
+    }
+
+    match /trace_daily_entries/{entryId} {
+      // A missing entry reads as empty so a supervisor can open a day with nothing saved yet.
+      allow get: if traceCanViewAll() || (traceIsSupervisor() && (
+        resource == null ||
+        resource.data.supervisorUid == request.auth.uid ||
+        traceSupervisesRoute(resource.data.routeId)
+      ));
+      allow list: if traceCanViewAll() || (traceIsSupervisor() && resource.data.supervisorUid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /trace_blackspots/{blackspotId} {
+      allow read: if traceCanViewAll() || (traceIsSupervisor() && resource.data.supervisorUid == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Households hold residents' names and phone numbers: supervisors see only the ones they visited.
+    match /trace_households/{householdId} {
+      allow read: if traceCanViewAll() || (traceIsSupervisor() && request.auth.uid in resource.data.visitorUids);
+      allow write: if false;
+
+      match /visits/{visitId} {
+        allow read: if traceCanViewAll();
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Geodha Trace",
+    "slug": "trace-geodha",
+    "scheme": "trace-geodha",
+    "version": "0.1.0",
+    "platforms": [
+      "web"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Geodha Trace",
+      "shortName": "Trace",
+      "themeColor": "#1F6F4A",
+      "backgroundColor": "#F6F7F4"
+    },
+    "experiments": {
+      "typedRoutes": false
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

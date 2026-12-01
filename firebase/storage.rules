@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Rules for the geodha-trace bucket only. Geodha's default bucket keeps its own rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function role() {
+      return request.auth == null ? '' : request.auth.token.get('traceRole', '');
+    }
+
+    // Blackspot photos: a supervisor uploads into their own folder; the function then records them.
+    match /blackspots/{userId}/{date}/{fileName} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && role() in ['super_admin', 'supervisor']
+        && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size <= 8 * 1024 * 1024;
+      allow read: if role() in ['super_admin', 'viewer']
+        || (request.auth != null && request.auth.uid == userId && role() == 'supervisor');
+      allow update, delete: if false;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

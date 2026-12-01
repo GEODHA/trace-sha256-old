@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7f3;
+  --surface: #fff;
+  --border: #d9dfd3;
+  --muted: #56615a;
+  --accent: #116d41;
+  --warn: #8a5300;
+  --danger: #b3261e;
+  --wet: #16864f;
+  --dry: #2863a7;
+  --reject: #aa2626;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d130f;
+    --surface: #141c16;
+    --border: #2b382d;
+    --muted: #a1ada0;
+    --accent: #43b77c;
+    --warn: #e9a84f;
+    --danger: #f19a9a;
+    --wet: #6cc696;
+    --dry: #7cb1f2;
+    --reject: #ef8080;
+  }
+}
+/* Expo's reset disables body scrolling, so pages scroll themselves. */
+.page { position: fixed; inset: 0; overflow: auto; background: var(--bg); }
+.page > * { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 12px 16px !important; border-bottom: 1px solid var(--border); }
+nav a.active { font-weight: 600; text-decoration: none; }
+section, form.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+section > h2:first-child { margin-top: 0; }
+label { display: grid; gap: 4px; font-weight: 500; }
+input:not([type='checkbox']), select, textarea, button { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: inherit; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: 0.5; }
+/* Expo Router's Link renders <a> with its own text colour. */
+a, a * { color: var(--accent) !important; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.row > label { flex: 1 1 180px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+.warn { color: var(--warn); }
+.ok { color: var(--accent); }
+.wet { color: var(--wet); } .dry { color: var(--dry); } .reject { color: var(--reject); }
+.list { list-style: none; padding: 0; margin: 0; }
+.list > li { padding: 10px 0; border-top: 1px solid var(--border); }
+.list > li:first-child { border-top: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; }
+tfoot td { font-weight: 600; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--border); display: block; }
+.map { height: 400px; border-radius: 8px; z-index: 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 4px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 16px; border-radius: 8px; background: CanvasText; color: Canvas; z-index: 1000; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: inherit; }
