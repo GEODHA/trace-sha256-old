@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "expo start --web",
-    "build": "expo export -p web",
+    "build": "expo export -p web --clear",
     "typecheck": "tsc --noEmit && tsc --noEmit -p firebase/functions && tsc -p functions",
     "functions:build": "npm --prefix firebase/functions run build",
     "test:e2e": "node scripts/smoke-test.mjs",
